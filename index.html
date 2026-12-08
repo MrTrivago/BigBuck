@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blue Neon Casino</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI,sans-serif;
+}
+
+body{
+background:#030712;
+color:white;
+overflow-x:hidden;
+min-height:100vh;
+}
+
+body::before{
+content:"";
+position:fixed;
+width:200%;
+height:200%;
+background:
+radial-gradient(circle,#00aaff22 1px,transparent 1px);
+background-size:40px 40px;
+animation:moveBg 20s linear infinite;
+z-index:-1;
+}
+
+@keyframes moveBg{
+from{transform:translate(0,0);}
+to{transform:translate(-100px,-100px);}
+}
+
+.nav{
+display:flex;
+justify-content:space-between;
+padding:20px;
+background:#0f172a;
+box-shadow:0 0 20px #00aaff;
+position:sticky;
+top:0;
+}
+
+.logo{
+font-size:32px;
+font-weight:bold;
+color:#00aaff;
+text-shadow:0 0 20px #00aaff;
+}
+
+.balance{
+font-size:22px;
+}
+
+.hero{
+padding:60px 20px;
+text-align:center;
+}
+
+.hero h1{
+font-size:60px;
+color:#00aaff;
+text-shadow:0 0 30px #00aaff;
+}
+
+.hero p{
+font-size:20px;
+opacity:.8;
+margin-top:15px;
+}
+
+.container{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:30px;
+padding:30px;
+}
+
+.card{
+width:350px;
+background:rgba(15,23,42,.9);
+border:1px solid #00aaff;
+border-radius:20px;
+padding:25px;
+box-shadow:0 0 20px rgba(0,170,255,.3);
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-10px);
+box-shadow:0 0 40px #00aaff;
+}
+
+.card h2{
+margin-bottom:15px;
+color:#00aaff;
+}
+
+button{
+width:100%;
+padding:12px;
+margin-top:10px;
+background:#00aaff;
+border:none;
+color:white;
+font-weight:bold;
+border-radius:10px;
+cursor:pointer;
+font-size:16px;
+}
+
+button:hover{
+background:#0088cc;
+}
+
+input{
+width:100%;
+padding:10px;
+margin-top:10px;
+background:#111827;
+border:1px solid #00aaff;
+color:white;
+border-radius:8px;
+}
+
+.slot-display{
+font-size:50px;
+text-align:center;
+margin:15px 0;
+}
+
+.result{
+margin-top:15px;
+color:#00ff88;
+font-weight:bold;
+}
+
+.footer{
+text-align:center;
+padding:30px;
+opacity:.6;
+}
+</style>
+</head>
+
+<body>
+
+<div class="nav">
+<div class="logo">🎰 BLUE NEON CASINO</div>
+<div class="balance">💎 <span id="balance">10000</span> Chips</div>
+</div>
+
+<div class="hero">
+<h1>Play With Fake Chips</h1>
+<p>No Real Money • Just For Fun</p>
+</div>
+
+<div class="container">
+
+<div class="card">
+<h2>🎁 Daily Bonus</h2>
+<p>Claim 1,000 free chips.</p>
+<button onclick="dailyBonus()">Claim Bonus</button>
+</div>
+
+<div class="card">
+<h2>🎰 Slot Machine</h2>
+
+<input id="slotBet" placeholder="Bet Amount" value="100">
+
+<div class="slot-display" id="slots">
+🍒 🍋 ⭐
+</div>
+
+<button onclick="playSlots()">
+Spin
+</button>
+
+<div class="result" id="slotResult"></div>
+</div>
+
+<div class="card">
+<h2>🎡 Roulette</h2>
+
+<input id="rouletteBet" placeholder="Bet Amount" value="100">
+
+<button onclick="playRoulette()">
+Spin Roulette
+</button>
+
+<div class="result" id="rouletteResult"></div>
+</div>
+
+</div>
+
+<div class="footer">
+Blue Neon Casino • Virtual Chips Only
+</div>
+
+<script>
+
+let balance = 10000;
+
+function updateBalance(){
+document.getElementById("balance").innerText = balance;
+}
+
+function dailyBonus(){
+balance += 1000;
+updateBalance();
+alert("You claimed 1000 chips!");
+}
+
+function playSlots(){
+
+let bet = Number(document.getElementById("slotBet").value);
+
+if(bet<=0 || bet>balance){
+alert("Invalid bet");
+return;
+}
+
+balance -= bet;
+
+const symbols = ["🍒","🍋","⭐","💎","7️⃣"];
+
+let a = symbols[Math.floor(Math.random()*symbols.length)];
+let b = symbols[Math.floor(Math.random()*symbols.length)];
+let c = symbols[Math.floor(Math.random()*symbols.length)];
+
+document.getElementById("slots").innerHTML =
+`${a} ${b} ${c}`;
+
+if(a===b && b===c){
+let win = bet*10;
+balance += win;
+
+document.getElementById("slotResult").innerText =
+`JACKPOT! +${win} chips`;
+
+}else{
+document.getElementById("slotResult").innerText =
+"Try again!";
+}
+
+updateBalance();
+}
+
+function playRoulette(){
+
+let bet =
+Number(document.getElementById("rouletteBet").value);
+
+if(bet<=0 || bet>balance){
+alert("Invalid bet");
+return;
+}
+
+balance -= bet;
+
+let win = Math.random();
+
+if(win>0.5){
+
+let reward = bet*2;
+
+balance += reward;
+
+document.getElementById("rouletteResult").innerText =
+`You won ${reward} chips!`;
+
+}else{
+
+document.getElementById("rouletteResult").innerText =
+"You lost!";
+}
+
+updateBalance();
+}
+
+updateBalance();
+
+</script>
+
+</body>
+</html>
